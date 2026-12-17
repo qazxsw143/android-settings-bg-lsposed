@@ -41,7 +41,7 @@ SettingsBgLSPosed/
 
 ```
 
-> 所有文本文件必须使用 **UTF-8（无 BOM）** 编码保存，否则 Windows `javac` 会报错 `illegal character: '\\ufeff'` 或 `unmappable character for encoding GBK`。
+> 所有文本文件必须使用 **UTF-8（无 BOM）** 编码保存，否则 Windows `javac` 会报错 `illegal character: '\ufeff'` 或 `unmappable character for encoding GBK`。
 
 ## 三、完整源码
 
@@ -457,7 +457,7 @@ adb install -r "$root\SettingsBgLSPosed.apk"
 
 | 报错 | 原因 | 解决方法 | 
 | ----- | ----- | ----- | 
-| `illegal character: '\\ufeff'` | 文件带 UTF-8 BOM 头 | 用 `[System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))` 写入 | 
+| `illegal character: '\ufeff'` | 文件带 UTF-8 BOM 头 | 用 `[System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))` 写入 | 
 | `unmappable character for encoding GBK` | Windows `javac` 默认 GBK | 加 `-encoding UTF-8` 参数 | 
 | `NoSuchMethodError: findAndHookMethod(...)Ljava/lang/Object;` | 存根返回类型错误 | `XposedHelpers.findAndHookMethod` 返回类型改为 `XC_MethodHook.Unhook` | 
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | 签名密钥变了 | 先 `adb uninstall com.custom.settingsbg.lsposed` 再安装，并固定复用 `mod.jks` | 
